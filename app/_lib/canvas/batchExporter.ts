@@ -31,13 +31,13 @@ function canvasToJpegBlob(
   });
 }
 
-/** Strip filesystem-unsafe characters and fall back to "frameset". */
+/** Strip filesystem-unsafe characters and fall back to "batchframe". */
 export function sanitizeFilenamePrefix(prefix: string): string {
   const cleaned = prefix.replace(/[\\/:*?"<>|]/g, "").trim();
-  return cleaned.length > 0 ? cleaned : "frameset";
+  return cleaned.length > 0 ? cleaned : "batchframe";
 }
 
-/** Format a zero-padded export filename (e.g., frameset-001.jpg). */
+/** Format a zero-padded export filename (e.g., batchframe-001.jpg). */
 export function formatExportFilename(
   prefix: string,
   index1Based: number,

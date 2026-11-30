@@ -50,7 +50,7 @@ export default function HowToDialog({ open, onOpenChange }: HowToDialogProps) {
       <DialogContent className="max-h-[85dvh] w-[calc(100%-1.5rem)] overflow-y-auto overscroll-contain sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="font-heading tracking-[-0.02em]">
-            How FrameSet Works
+            How BatchFrame Works
           </DialogTitle>
           <DialogDescription className="text-pretty">
             Everything runs locally in your browser. Your photos and frames

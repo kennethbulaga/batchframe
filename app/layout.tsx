@@ -17,13 +17,13 @@ const geistMono = Geist_Mono({
 const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://frameset.vercel.app";
 
-const SITE_TITLE = "FrameSet: Bulk Event Photo Framer";
+const SITE_TITLE = "BatchFrame: Bulk Event Photo Framer";
 const SITE_DESCRIPTION =
   "Add transparent PNG frames to mixed-orientation event photos in your browser. Auto-matches landscape, portrait, and square frames with no uploads.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  applicationName: "FrameSet",
+  applicationName: "BatchFrame",
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
   alternates: {
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    siteName: "FrameSet",
+    siteName: "BatchFrame",
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     url: "/",

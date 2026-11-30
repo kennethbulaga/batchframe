@@ -305,7 +305,7 @@ export async function createSampleFrameFile(
     ctx.font = `600 ${fontSize}px system-ui, -apple-system, sans-serif`;
     ctx.textBaseline = "middle";
     ctx.textAlign = "left";
-    ctx.fillText("FRAMESET LIVE · 2026", padX + dotR * 3.4, midY);
+    ctx.fillText("BATCHFRAME LIVE · 2026", padX + dotR * 3.4, midY);
 
     // Right orientation pill
     const pillText = slot.toUpperCase();

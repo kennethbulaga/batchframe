@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "FrameSet",
-    short_name: "FrameSet",
+    name: "BatchFrame",
+    short_name: "BatchFrame",
     description:
       "Add transparent PNG frames to mixed-orientation event photos locally in your browser.",
     start_url: "/",

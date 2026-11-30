@@ -12,7 +12,7 @@ Student organizations, university councils, company marketing teams, church medi
 
 ## Product Purpose
 
-FrameSet eliminates the slow, repetitive manual workflow of applying official transparent PNG event frames to large batches of mixed-orientation photos before uploading to Facebook, while serving as a high-craft portfolio centerpiece for web development commissions. Success means framing 50–200+ mixed-orientation photos in seconds with zero distortion, cropped heads, or server uploads.
+BatchFrame eliminates the slow, repetitive manual workflow of applying official transparent PNG event frames to large batches of mixed-orientation photos before uploading to Facebook, while serving as a high-craft portfolio centerpiece for web development commissions. Success means framing 50–200+ mixed-orientation photos in seconds with zero distortion, cropped heads, or server uploads.
 
 ## Positioning
 
@@ -20,7 +20,7 @@ FrameSet eliminates the slow, repetitive manual workflow of applying official tr
 
 ## Operating Context
 
-Event creative teams capture raw DSLR and smartphone photos in mixed orientations and already possess their official transparent PNG event frames. They open FrameSet directly in a desktop or mobile browser, drop up to 3 orientation-specific PNG frames and 50–200+ raw photos (`JPG`, `PNG`, `WebP`), inspect or nudge individual crops (`←`/`→` keyboard QA, pan/zoom, fit/slot overrides, safe-zone check), and export a `2048px` Facebook HD ZIP archive locally.
+Event creative teams capture raw DSLR and smartphone photos in mixed orientations and already possess their official transparent PNG event frames. They open BatchFrame directly in a desktop or mobile browser, drop up to 3 orientation-specific PNG frames and 50–200+ raw photos (`JPG`, `PNG`, `WebP`), inspect or nudge individual crops (`←`/`→` keyboard QA, pan/zoom, fit/slot overrides, safe-zone check), and export a `2048px` Facebook HD ZIP archive locally.
 
 ## Capabilities and Constraints
 
@@ -31,7 +31,7 @@ Event creative teams capture raw DSLR and smartphone photos in mixed orientation
 
 ## Brand Commitments
 
-- **Name:** FrameSet
+- **Name:** BatchFrame
 - **Privacy Promise:** `100% Local · Private` — zero uploads, zero tracking of user photos.
 - **Utility-First Entry:** Drop users directly into the functional workspace without a marketing landing page blocking the tool.
 

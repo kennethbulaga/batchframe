@@ -76,5 +76,5 @@ export const DEFAULT_EXPORT_STATE: Readonly<ExportState> = {
 export const DEFAULT_EXPORT_OPTIONS: Readonly<ExportOptions> = {
   longestEdge: 2048,
   quality: 0.92,
-  filenamePrefix: "frameset",
+  filenamePrefix: "batchframe",
 };

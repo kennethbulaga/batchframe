@@ -110,7 +110,7 @@ export function TopBar({ onExportClick, onHelpClick }: TopBarProps) {
               <circle cx="24" cy="30" r="3" fill="#FFFFFF" fillOpacity="0.85" />
             </svg>
             <span className="font-heading text-base font-semibold tracking-[-0.02em] text-foreground">
-              FrameSet
+              BatchFrame
             </span>
           </div>
           <Badge
@@ -176,14 +176,14 @@ export function TopBar({ onExportClick, onHelpClick }: TopBarProps) {
                   variant="ghost"
                   size="icon-sm"
                   onClick={onHelpClick}
-                  aria-label="How FrameSet works"
+                  aria-label="How BatchFrame works"
                   className="touch-target"
                 >
                   <CircleHelpIcon strokeWidth={1.5} />
                 </Button>
               }
             />
-            <TooltipContent>How FrameSet works</TooltipContent>
+            <TooltipContent>How BatchFrame works</TooltipContent>
           </Tooltip>
 
           <Tooltip>
