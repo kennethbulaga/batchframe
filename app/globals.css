@@ -212,18 +212,20 @@
   outline-offset: -1px;
 }
 
-.touch-target {
-  position: relative;
-}
+@layer components {
+  .touch-target {
+    position: relative;
+  }
 
-@media (pointer: coarse) {
-  .touch-target::after {
-    content: "";
-    position: absolute;
-    inset: 50% auto auto 50%;
-    transform: translate(-50%, -50%);
-    min-width: 44px;
-    min-height: 44px;
+  @media (pointer: coarse) {
+    .touch-target::after {
+      content: "";
+      position: absolute;
+      inset: 50% auto auto 50%;
+      transform: translate(-50%, -50%);
+      min-width: 44px;
+      min-height: 44px;
+    }
   }
 }
 

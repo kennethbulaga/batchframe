@@ -69,3 +69,6 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Keep `cn` package in `package.json`; shadcn `base-nova` primitives import `{ cn } from "cn"`.
 - Always call `bitmap.close()` and `URL.revokeObjectURL()` after thumbnail/export rendering and on Clear All or unload.
 - Never use `ctx.filter = 'blur(...)'` for Blur Backdrop; downscale to a 64px offscreen canvas and upscale instead (iOS Safari).
+- Wrap custom CSS classes like `.touch-target` in `@layer components` so Tailwind v4 utilities (`absolute`, `fixed`, `sticky`) are never silently overridden.
+- Pass a single render function (e.g., `{() => `${n}%`}`) or no children to Base UI `ProgressValue`.
+- Mirror controlled Base UI `Slider` values in local state during `onValueChange` when deferring Zustand commits to `onValueCommitted`.
