@@ -39,3 +39,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Ephemeral 2-thread agent scratchpad (overwritten each phase)
+PLAN.md
+
+# Local / runtime Impeccable files (keep config.json & design.json committed)
+.impeccable/config.local.json
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+
+# Windows OS junk
+Thumbs.db

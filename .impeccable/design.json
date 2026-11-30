@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T18:13:00+08:00",
+  "title": "Design System: FrameSet",
+  "extensions": {
+    "colorMeta": {
+      "studio-blue": {
+        "role": "Primary accent (light)",
+        "tonalRamp": [
+          "oklch(0.95 0.03 255)",
+          "oklch(0.86 0.08 255)",
+          "oklch(0.75 0.14 255)",
+          "oklch(0.65 0.18 255)",
+          "oklch(0.55 0.21 255)",
+          "oklch(0.47 0.19 255)",
+          "oklch(0.38 0.15 255)",
+          "oklch(0.27 0.10 255)"
+        ]
+      },
+      "studio-blue-dark": {
+        "role": "Primary accent (dark)",
+        "tonalRamp": [
+          "oklch(0.96 0.03 255)",
+          "oklch(0.88 0.08 255)",
+          "oklch(0.77 0.14 255)",
+          "oklch(0.66 0.19 255)",
+          "oklch(0.56 0.19 255)",
+          "oklch(0.46 0.16 255)",
+          "oklch(0.36 0.12 255)",
+          "oklch(0.25 0.08 255)"
+        ]
+      },
+      "canvas-light": {
+        "role": "Recessed workspace ground (light)",
+        "tonalRamp": [
+          "oklch(1 0 0)",
+          "oklch(0.99 0 0)",
+          "oklch(0.98 0 0)",
+          "oklch(0.96 0 0)",
+          "oklch(0.93 0 0)",
+          "oklch(0.88 0 0)",
+          "oklch(0.80 0 0)",
+          "oklch(0.70 0 0)"
+        ]
+      },
+      "canvas-dark": {
+        "role": "Recessed workspace ground (dark)",
+        "tonalRamp": [
+          "oklch(0.28 0 0)",
+          "oklch(0.23 0 0)",
+          "oklch(0.19 0 0)",
+          "oklch(0.16 0 0)",
+          "oklch(0.13 0 0)",
+          "oklch(0.10 0 0)",
+          "oklch(0.07 0 0)",
+          "oklch(0.04 0 0)"
+        ]
+      },
+      "surface-card-light": {
+        "role": "Elevated card & popover (light)",
+        "tonalRamp": [
+          "oklch(1 0 0)",
+          "oklch(0.99 0 0)",
+          "oklch(0.97 0 0)",
+          "oklch(0.94 0 0)",
+          "oklch(0.90 0 0)",
+          "oklch(0.84 0 0)",
+          "oklch(0.76 0 0)",
+          "oklch(0.66 0 0)"
+        ]
+      },
+      "surface-card-dark": {
+        "role": "Elevated card & popover (dark)",
+        "tonalRamp": [
+          "oklch(0.34 0 0)",
+          "oklch(0.29 0 0)",
+          "oklch(0.24 0 0)",
+          "oklch(0.21 0 0)",
+          "oklch(0.185 0 0)",
+          "oklch(0.15 0 0)",
+          "oklch(0.12 0 0)",
+          "oklch(0.09 0 0)"
+        ]
+      },
+      "stage-light": {
+        "role": "Darkroom inspection stage (light)",
+        "tonalRamp": [
+          "oklch(0.99 0 0)",
+          "oklch(0.975 0 0)",
+          "oklch(0.955 0 0)",
+          "oklch(0.92 0 0)",
+          "oklch(0.88 0 0)",
+          "oklch(0.82 0 0)",
+          "oklch(0.74 0 0)",
+          "oklch(0.64 0 0)"
+        ]
+      },
+      "stage-dark": {
+        "role": "Darkroom inspection stage (dark)",
+        "tonalRamp": [
+          "oklch(0.24 0 0)",
+          "oklch(0.20 0 0)",
+          "oklch(0.16 0 0)",
+          "oklch(0.13 0 0)",
+          "oklch(0.105 0 0)",
+          "oklch(0.08 0 0)",
+          "oklch(0.055 0 0)",
+          "oklch(0.03 0 0)"
+        ]
+      },
+      "surface-recessed-light": {
+        "role": "Recessed track & muted fill (light)",
+        "tonalRamp": [
+          "oklch(0.99 0 0)",
+          "oklch(0.98 0 0)",
+          "oklch(0.97 0 0)",
+          "oklch(0.94 0 0)",
+          "oklch(0.90 0 0)",
+          "oklch(0.84 0 0)",
+          "oklch(0.76 0 0)",
+          "oklch(0.66 0 0)"
+        ]
+      },
+      "surface-recessed-dark": {
+        "role": "Recessed track & muted fill (dark)",
+        "tonalRamp": [
+          "oklch(0.42 0 0)",
+          "oklch(0.37 0 0)",
+          "oklch(0.32 0 0)",
+          "oklch(0.269 0 0)",
+          "oklch(0.22 0 0)",
+          "oklch(0.18 0 0)",
+          "oklch(0.14 0 0)",
+          "oklch(0.10 0 0)"
+        ]
+      },
+      "ink-primary-light": {
+        "role": "Primary text (light)",
+        "tonalRamp": [
+          "oklch(0.45 0 0)",
+          "oklch(0.35 0 0)",
+          "oklch(0.26 0 0)",
+          "oklch(0.20 0 0)",
+          "oklch(0.145 0 0)",
+          "oklch(0.10 0 0)",
+          "oklch(0.06 0 0)",
+          "oklch(0.02 0 0)"
+        ]
+      },
+      "ink-primary-dark": {
+        "role": "Primary text (dark)",
+        "tonalRamp": [
+          "oklch(1 0 0)",
+          "oklch(0.985 0 0)",
+          "oklch(0.94 0 0)",
+          "oklch(0.88 0 0)",
+          "oklch(0.80 0 0)",
+          "oklch(0.70 0 0)",
+          "oklch(0.60 0 0)",
+          "oklch(0.50 0 0)"
+        ]
+      },
+      "ink-muted-light": {
+        "role": "Secondary & metadata text (light)",
+        "tonalRamp": [
+          "oklch(0.78 0 0)",
+          "oklch(0.70 0 0)",
+          "oklch(0.62 0 0)",
+          "oklch(0.556 0 0)",
+          "oklch(0.48 0 0)",
+          "oklch(0.40 0 0)",
+          "oklch(0.32 0 0)",
+          "oklch(0.24 0 0)"
+        ]
+      },
+      "ink-muted-dark": {
+        "role": "Secondary & metadata text (dark)",
+        "tonalRamp": [
+          "oklch(0.92 0 0)",
+          "oklch(0.85 0 0)",
+          "oklch(0.78 0 0)",
+          "oklch(0.708 0 0)",
+          "oklch(0.62 0 0)",
+          "oklch(0.54 0 0)",
+          "oklch(0.45 0 0)",
+          "oklch(0.36 0 0)"
+        ]
+      },
+      "hairline-light": {
+        "role": "Structural border (light)",
+        "tonalRamp": [
+          "oklch(0.97 0 0)",
+          "oklch(0.95 0 0)",
+          "oklch(0.922 0 0)",
+          "oklch(0.88 0 0)",
+          "oklch(0.82 0 0)",
+          "oklch(0.74 0 0)",
+          "oklch(0.64 0 0)",
+          "oklch(0.54 0 0)"
+        ]
+      },
+      "hairline-dark": {
+        "role": "Structural border (dark)",
+        "tonalRamp": [
+          "oklch(1 0 0 / 4%)",
+          "oklch(1 0 0 / 7%)",
+          "oklch(1 0 0 / 10%)",
+          "oklch(1 0 0 / 14%)",
+          "oklch(1 0 0 / 18%)",
+          "oklch(1 0 0 / 24%)",
+          "oklch(1 0 0 / 32%)",
+          "oklch(1 0 0 / 42%)"
+        ]
+      },
+      "photo-outline-light": {
+        "role": "Pure neutral 1px photo edge (light)",
+        "tonalRamp": [
+          "oklch(0 0 0 / 0.04)",
+          "oklch(0 0 0 / 0.07)",
+          "oklch(0 0 0 / 0.1)",
+          "oklch(0 0 0 / 0.14)",
+          "oklch(0 0 0 / 0.18)",
+          "oklch(0 0 0 / 0.24)",
+          "oklch(0 0 0 / 0.32)",
+          "oklch(0 0 0 / 0.42)"
+        ]
+      },
+      "photo-outline-dark": {
+        "role": "Pure neutral 1px photo edge (dark)",
+        "tonalRamp": [
+          "oklch(1 0 0 / 0.04)",
+          "oklch(1 0 0 / 0.07)",
+          "oklch(1 0 0 / 0.1)",
+          "oklch(1 0 0 / 0.14)",
+          "oklch(1 0 0 / 0.18)",
+          "oklch(1 0 0 / 0.24)",
+          "oklch(1 0 0 / 0.32)",
+          "oklch(1 0 0 / 0.42)"
+        ]
+      },
+      "signal-destructive": {
+        "role": "Destructive action & validation error",
+        "tonalRamp": [
+          "oklch(0.95 0.04 27.325)",
+          "oklch(0.86 0.10 27.325)",
+          "oklch(0.75 0.17 27.325)",
+          "oklch(0.65 0.22 27.325)",
+          "oklch(0.577 0.245 27.325)",
+          "oklch(0.49 0.21 27.325)",
+          "oklch(0.39 0.16 27.325)",
+          "oklch(0.28 0.11 27.325)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "family": "Geist, system-ui, sans-serif",
+        "usage": "Workspace wordmark and modal titles",
+        "textWrap": "balance"
+      },
+      "title": {
+        "family": "Geist, system-ui, sans-serif",
+        "usage": "Section headers and frame slot labels",
+        "textWrap": "balance"
+      },
+      "body": {
+        "family": "Geist, system-ui, sans-serif",
+        "usage": "Helper copy and empty-state instructions",
+        "textWrap": "pretty"
+      },
+      "label": {
+        "family": "Geist, system-ui, sans-serif",
+        "usage": "Buttons, segmented controls, and tooltips",
+        "textWrap": "nowrap"
+      },
+      "mono-metric": {
+        "family": "Geist Mono, ui-monospace, monospace",
+        "usage": "Dimensions, photo counts, zoom %, export progress",
+        "fontVariantNumeric": "tabular-nums"
+      }
+    },
+    "shadows": {
+      "elevated": "0 1px 2px oklch(0 0 0 / 0.04), 0 8px 24px -4px oklch(0 0 0 / 0.06)",
+      "specular-top": "inset 0 1px 0 oklch(1 0 0 / 0.6)",
+      "primary-cta-highlight": "inset 0 1px 0 oklch(1 0 0 / 0.22), 0 1px 2px oklch(0 0 0 / 0.12)"
+    },
+    "motion": {
+      "ease-out": "cubic-bezier(0.23, 1, 0.32, 1)",
+      "ease-in-out": "cubic-bezier(0.77, 0, 0.175, 1)",
+      "ease-drawer": "cubic-bezier(0.32, 0.72, 0, 1)",
+      "press-scale": "0.96",
+      "qa-instant": "0ms"
+    },
+    "breakpoints": {
+      "sm": "640px",
+      "md": "768px",
+      "lg": "1024px",
+      "xl": "1280px"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Export Button",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"/></svg><span>Export ZIP</span><span class=\"ds-count\">142</span></button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 12px;border-radius:8px;border:1px solid transparent;background:oklch(0.55 0.21 255);color:oklch(0.985 0 0);font-family:Geist,system-ui,sans-serif;font-size:13px;font-weight:500;cursor:pointer;user-select:none;box-shadow:inset 0 1px 0 oklch(1 0 0 / 0.22),0 1px 2px oklch(0 0 0 / 0.12);transition:transform 150ms cubic-bezier(0.23,1,0.32,1),background-color 150ms cubic-bezier(0.23,1,0.32,1),box-shadow 150ms cubic-bezier(0.23,1,0.32,1)}.ds-btn-primary:hover{background:oklch(0.50 0.21 255)}.ds-btn-primary:active{transform:scale(0.96)}.ds-btn-primary:focus-visible{outline:2px solid oklch(0.55 0.21 255);outline-offset:2px}.ds-icon{width:15px;height:15px;flex-shrink:0}.ds-count{font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:12px;opacity:0.85}"
+    },
+    {
+      "name": "Secondary Utility Button",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 6h18\"/><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"/><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"/></svg><span>Clear All</span></button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:36px;padding:0 12px;border-radius:8px;border:1px solid oklch(0.922 0 0);background:oklch(1 0 0);color:oklch(0.145 0 0);font-family:Geist,system-ui,sans-serif;font-size:13px;font-weight:500;cursor:pointer;user-select:none;transition:transform 150ms cubic-bezier(0.23,1,0.32,1),background-color 150ms cubic-bezier(0.23,1,0.32,1),border-color 150ms cubic-bezier(0.23,1,0.32,1)}.ds-btn-secondary:hover{background:oklch(0.97 0 0)}.ds-btn-secondary:active{transform:scale(0.96)}.ds-btn-secondary:focus-visible{outline:2px solid oklch(0.55 0.21 255);outline-offset:2px}.ds-icon{width:15px;height:15px;flex-shrink:0}"
+    },
+    {
+      "name": "Translucent Top Bar",
+      "html": "<header class=\"ds-topbar\"><div class=\"ds-brand\"><span class=\"ds-wordmark\">FrameSet</span><span class=\"ds-badge\">100% Local</span></div><div class=\"ds-actions\"><span class=\"ds-meta\">142 photos</span></div></header>",
+      "css": ".ds-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:color-mix(in oklch,oklch(0.98 0 0) 80%,transparent);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid oklch(0.922 0 0);font-family:Geist,system-ui,sans-serif}.ds-brand{display:flex;align-items:center;gap:8px}.ds-wordmark{font-size:15px;font-weight:600;letter-spacing:-0.02em;color:oklch(0.145 0 0)}.ds-badge{padding:2px 8px;border-radius:999px;background:oklch(0.97 0 0);border:1px solid oklch(0.922 0 0);font-size:11px;font-weight:500;color:oklch(0.556 0 0)}.ds-meta{font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:12px;color:oklch(0.556 0 0)}"
+    },
+    {
+      "name": "macOS Segmented Control",
+      "html": "<div role=\"group\" class=\"ds-seg-track\"><button type=\"button\" class=\"ds-seg-item ds-seg-active\" aria-pressed=\"true\">Smart Cover</button><button type=\"button\" class=\"ds-seg-item\" aria-pressed=\"false\">Blur Backdrop</button></div>",
+      "css": ".ds-seg-track{display:inline-flex;align-items:center;gap:2px;padding:2px;border-radius:10px;border:1px solid oklch(0.922 0 0 / 0.6);background:oklch(0.97 0 0 / 0.9);font-family:Geist,system-ui,sans-serif}.ds-seg-item{height:28px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:oklch(0.556 0 0);font-size:12px;font-weight:500;cursor:pointer;user-select:none;transition:transform 150ms cubic-bezier(0.23,1,0.32,1),background-color 150ms cubic-bezier(0.23,1,0.32,1),color 150ms cubic-bezier(0.23,1,0.32,1),box-shadow 150ms cubic-bezier(0.23,1,0.32,1)}.ds-seg-item:hover{color:oklch(0.145 0 0)}.ds-seg-item:active{transform:scale(0.97)}.ds-seg-item:focus-visible{outline:2px solid oklch(0.55 0.21 255);outline-offset:1px}.ds-seg-active{background:oklch(1 0 0);color:oklch(0.145 0 0);box-shadow:0 1px 2px oklch(0 0 0 / 0.05),0 0 0 1px oklch(0 0 0 / 0.06)}"
+    },
+    {
+      "name": "Frame Slot Dropzone",
+      "html": "<div class=\"ds-slot\"><div class=\"ds-slot-preview\"></div><div class=\"ds-slot-meta\"><span class=\"ds-slot-title\">Landscape</span><span class=\"ds-slot-dims\">1920 × 1080</span></div></div>",
+      "css": ".ds-slot{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;border:1px solid oklch(0.922 0 0);background:oklch(1 0 0);box-shadow:0 1px 2px oklch(0 0 0 / 0.04),inset 0 1px 0 oklch(1 0 0 / 0.6);font-family:Geist,system-ui,sans-serif}.ds-slot-preview{width:48px;height:32px;border-radius:6px;outline:1px solid oklch(0 0 0 / 0.1);outline-offset:-1px;background-image:linear-gradient(45deg,oklch(0.94 0 0) 25%,transparent 25%),linear-gradient(-45deg,oklch(0.94 0 0) 25%,transparent 25%),linear-gradient(45deg,transparent 75%,oklch(0.94 0 0) 75%),linear-gradient(-45deg,transparent 75%,oklch(0.94 0 0) 75%);background-size:12px 12px;background-position:0 0,0 6px,6px -6px,-6px 0}.ds-slot-meta{display:flex;flex-direction:column;gap:2px}.ds-slot-title{font-size:13px;font-weight:600;letter-spacing:-0.02em;color:oklch(0.145 0 0)}.ds-slot-dims{font-family:'Geist Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;font-size:11px;color:oklch(0.556 0 0)}"
+    },
+    {
+      "name": "Framed Photo Card",
+      "html": "<button type=\"button\" class=\"ds-photo-card\"><div class=\"ds-photo-thumb\"></div><span class=\"ds-photo-dot\" aria-label=\"Adjusted\"></span></button>",
+      "css": ".ds-photo-card{position:relative;display:block;width:160px;aspect-ratio:4 / 3;padding:0;border:0;border-radius:14px;overflow:hidden;background:oklch(1 0 0);outline:1px solid oklch(0 0 0 / 0.1);outline-offset:-1px;cursor:pointer;transition:transform 150ms cubic-bezier(0.23,1,0.32,1)}.ds-photo-card:active{transform:scale(0.96)}.ds-photo-card:focus-visible{outline:2px solid oklch(0.55 0.21 255);outline-offset:2px}.ds-photo-thumb{width:100%;height:100%;background:linear-gradient(135deg,oklch(0.94 0 0),oklch(0.88 0 0))}.ds-photo-dot{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:999px;background:oklch(0.55 0.21 255);box-shadow:0 0 0 2px oklch(1 0 0)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Optical Loupe",
+    "overview": "FrameSet operates in Operate mode—a precision creative utility inspired by macOS Preview and Apple Photos. Every surface, hairline, and control is sculpted from neutral OKLCH tones so that the workspace recedes completely and the user's event photography leads. No decorative gradients, marketing hero sections, or visual noise compete with the photos.",
+    "keyCharacteristics": [
+      "Neutral OKLCH tonal separation between recessed canvas and elevated cards",
+      "Single Precision Studio Blue accent reserved for primary Export CTA, active toggles, and focus rings",
+      "Geist + Geist Mono typography with tabular-nums for zero-shift metrics",
+      "Tactile Apple-grade micro-interactions with 0ms keyboard photo QA traversal"
+    ],
+    "rules": [
+      "The One Accent Rule: Precision Studio Blue is the sole chromatic accent in the workspace.",
+      "The Pure Edge Rule: Every photo thumbnail and canvas preview uses a pure-neutral 1px outline via .photo-frame-outline.",
+      "The Darkroom Mat Rule: The NudgeModal inspection canvas sits on --stage rather than --card.",
+      "The Zero-Shift Numerals Rule: Apply tabular-nums to all photo counts, dimensions, zoom percentages, and progress counters.",
+      "The Concentric Radius Rule: Nested elements obey outerRadius = innerRadius + padding."
+    ],
+    "dos": [
+      "Keep surfaces neutral OKLCH so event photos never suffer color cast.",
+      "Use transition-[transform,background-color,color,border-color,box-shadow] instead of transition-all.",
+      "Disable non-essential transforms under prefers-reduced-motion while keeping short 200ms opacity cross-fades."
+    ],
+    "donts": [
+      "Do not use asChild on @base-ui/react primitives; use the render prop.",
+      "Do not animate left/right keyboard photo QA transitions in NudgeModal.",
+      "Do not mount live canvas elements inside the 200-item PhotoGrid; render pre-composed JPEG Blob URLs in img tags."
+    ]
+  }
+}
