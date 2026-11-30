@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="fs-bg" x1="32" y1="0" x2="32" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#fs-bg)"/>
+  <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="15.25" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
+  <!-- Stacked back photo card (bulk set) -->
+  <rect x="20" y="11" width="32" height="32" rx="7" fill="#FFFFFF" fill-opacity="0.28"/>
+  <!-- Front framed photo window with bottom event banner -->
+  <rect x="12" y="19" width="36" height="34" rx="7" fill="#1E40AF" fill-opacity="0.35" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M12 43H48V46C48 49.866 44.866 53 41 53H19C15.134 53 12 49.866 12 46V43Z" fill="#FFFFFF"/>
+  <!-- Minimal subject dot inside transparent window -->
+  <circle cx="24" cy="30" r="3" fill="#FFFFFF" fill-opacity="0.85"/>
+</svg>

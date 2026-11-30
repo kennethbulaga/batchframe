@@ -6,7 +6,10 @@ import {
 } from "@/app/_lib/canvas/batchExporter";
 import {
   BLUR_BACKDROP_WIDTH,
+  checkFrameOpaqueCenter,
   computeTargetDimensions,
+  MAX_ZOOM,
+  MIN_ZOOM,
   renderFramedCanvas,
   SMART_COVER_Y_ANCHOR,
 } from "@/app/_lib/canvas/compositor";
@@ -59,17 +62,32 @@ function makeMockCanvasContext(): {
   ctx: CanvasRenderingContext2D;
   drawCalls: DrawCall[];
   fillRectCalls: Array<{ x: number; y: number; w: number; h: number }>;
+  shadowBlurs: number[];
   filterAssigned: boolean;
 } {
   const drawCalls: DrawCall[] = [];
   const fillRectCalls: Array<{ x: number; y: number; w: number; h: number }> =
     [];
+  const shadowBlurs: number[] = [];
+  let currentShadowBlur = 0;
   let filterAssigned = false;
 
   const mock = {
     imageSmoothingEnabled: false,
     imageSmoothingQuality: "low" as ImageSmoothingQuality,
     fillStyle: "",
+    shadowColor: "",
+    shadowOffsetX: 0,
+    shadowOffsetY: 0,
+    get shadowBlur() {
+      return currentShadowBlur;
+    },
+    set shadowBlur(value: number) {
+      currentShadowBlur = value;
+      if (value > 0) {
+        shadowBlurs.push(value);
+      }
+    },
     get filter() {
       return "none";
     },
@@ -80,7 +98,9 @@ function makeMockCanvasContext(): {
     },
     clearRect: () => {},
     save: () => {},
-    restore: () => {},
+    restore: () => {
+      currentShadowBlur = 0;
+    },
     drawImage: (
       source: unknown,
       dx: number,
@@ -99,6 +119,7 @@ function makeMockCanvasContext(): {
     ctx: mock as unknown as CanvasRenderingContext2D,
     drawCalls,
     fillRectCalls,
+    shadowBlurs,
     get filterAssigned() {
       return filterAssigned;
     },
@@ -290,7 +311,77 @@ describe("compositor & target dimensions", () => {
     assert.equal(main.drawCalls[1].dw, 500);
     assert.equal(main.drawCalls[1].dh, 1000);
     assert.equal(main.drawCalls[1].dx, 750);
+    assert.ok(main.shadowBlurs.length === 1 && main.shadowBlurs[0] >= 12);
     assert.equal(main.drawCalls[2].source, frame);
+  });
+
+  it("clamps zoom to [MIN_ZOOM, MAX_ZOOM] and centers horizontal Smart Cover crop", () => {
+    const main = makeMockCanvasContext();
+    const landscapePhoto = makeMockBitmap(2000, 1000);
+
+    // Zoom below MIN_ZOOM clamps to 1.0 -> drawW = 2000, drawH = 1000, overflowX = 1000 -> dx = -500
+    renderFramedCanvas(
+      main.ctx,
+      landscapePhoto,
+      null,
+      1000,
+      1000,
+      "smart-cover",
+      { ...DEFAULT_PHOTO_ADJUSTMENT, zoom: 0.2 }
+    );
+    assert.equal(main.drawCalls[0].dw, 2000 * MIN_ZOOM);
+    assert.equal(main.drawCalls[0].dx, -500);
+
+    // Zoom above MAX_ZOOM clamps to 2.5 -> drawW = 5000
+    const zoomed = makeMockCanvasContext();
+    renderFramedCanvas(
+      zoomed.ctx,
+      landscapePhoto,
+      null,
+      1000,
+      1000,
+      "smart-cover",
+      { ...DEFAULT_PHOTO_ADJUSTMENT, zoom: 10 }
+    );
+    assert.equal(zoomed.drawCalls[0].dw, 2000 * MAX_ZOOM);
+  });
+
+  it("detects opaque vs transparent frame centers via checkFrameOpaqueCenter", () => {
+    const originalDocument = globalThis.document;
+    let fillAlpha = 255;
+
+    const mockCanvas = {
+      width: 32,
+      height: 32,
+      getContext: () => ({
+        clearRect: () => {},
+        drawImage: () => {},
+        getImageData: (...args: [number, number, number, number]) => {
+          const w = args[2];
+          const h = args[3];
+          const data = new Uint8ClampedArray(w * h * 4);
+          for (let i = 3; i < data.length; i += 4) {
+            data[i] = fillAlpha;
+          }
+          return { data };
+        },
+      }),
+    };
+
+    globalThis.document = {
+      createElement: () => mockCanvas,
+    } as unknown as Document;
+
+    try {
+      const dummyFrame = makeMockBitmap(1000, 1000);
+      fillAlpha = 255;
+      assert.equal(checkFrameOpaqueCenter(dummyFrame), true);
+
+      fillAlpha = 0;
+      assert.equal(checkFrameOpaqueCenter(dummyFrame), false);
+    } finally {
+      globalThis.document = originalDocument;
+    }
   });
 });
 

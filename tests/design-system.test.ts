@@ -40,6 +40,11 @@ describe("design system & architecture guardrails", () => {
     for (const token of requiredTokens) {
       assert.ok(css.includes(token), `Missing required token/rule: ${token}`);
     }
+
+    assert.ok(
+      /@layer\s+components\s*\{[\s\S]*\.touch-target\s*\{/.test(css),
+      ".touch-target must be wrapped in @layer components so Tailwind v4 position utilities are not overridden"
+    );
   });
 
   it("keeps DESIGN.md and .impeccable/design.json sidecar valid", () => {
@@ -97,6 +102,32 @@ describe("design system & architecture guardrails", () => {
     assert.ok(
       workspace.includes('dynamic(() => import("./ExportDialog")'),
       "ExportDialog must be lazy-loaded via next/dynamic"
+    );
+    assert.ok(
+      workspace.includes('dynamic(() => import("./HowToDialog")'),
+      "HowToDialog must be lazy-loaded via next/dynamic"
+    );
+
+    const photoCard = fs.readFileSync(
+      path.join(ROOT, "app/_components/PhotoCard.tsx"),
+      "utf8"
+    );
+    assert.ok(
+      photoCard.includes('contentVisibility: "auto"') &&
+        photoCard.includes("containIntrinsicSize") &&
+        photoCard.includes("index >= 12"),
+      "PhotoCard must pair contentVisibility: auto with containIntrinsicSize and gate to index >= 12"
+    );
+
+    const layout = fs.readFileSync(path.join(ROOT, "app/layout.tsx"), "utf8");
+    assert.ok(layout.includes("openGraph:"), "app/layout.tsx must define openGraph metadata");
+    assert.ok(layout.includes("twitter:"), "app/layout.tsx must define twitter metadata");
+    assert.ok(layout.includes("canonical:"), "app/layout.tsx must define alternates.canonical");
+    assert.ok(layout.includes("robots:"), "app/layout.tsx must define robots metadata");
+    assert.equal(
+      /[—–]/.test(layout),
+      false,
+      "app/layout.tsx metadata should avoid em/en dashes"
     );
   });
 });

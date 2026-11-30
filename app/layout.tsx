@@ -14,10 +14,38 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://frameset.vercel.app";
+
+const SITE_TITLE = "FrameSet: Bulk Event Photo Framer";
+const SITE_DESCRIPTION =
+  "Add transparent PNG frames to mixed-orientation event photos in your browser. Auto-matches landscape, portrait, and square frames with no uploads.";
+
 export const metadata: Metadata = {
-  title: "FrameSet — Local Bulk Photo Framer",
-  description:
-    "100% client-side bulk photo framer for mixed-orientation event albums. Frame 50–200+ photos locally with zero uploads.",
+  metadataBase: new URL(SITE_URL),
+  applicationName: "FrameSet",
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: "/",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  openGraph: {
+    type: "website",
+    siteName: "FrameSet",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    url: "/",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export const viewport: Viewport = {

@@ -124,4 +124,46 @@ describe("useFrameSetStore normalized state & resource cleanup", () => {
     assert.deepEqual(useFrameSetStore.getState().photoOrder, []);
     assert.equal(useFrameSetStore.getState().frames.landscape, null);
   });
+
+  it("releases frame resources on clearFrame and marks photos dirty on globalFitMode change", () => {
+    const store = useFrameSetStore.getState();
+    store.addPhotos([makePhoto("p1", null)]);
+    store.setPhotoThumbnail("p1", "blob:thumb-1");
+    assert.equal(useFrameSetStore.getState().photos.p1.isDirty, false);
+
+    const portrait = makeTrackedFrame("portrait");
+    store.setFrame("portrait", portrait.asset);
+    store.setPhotoThumbnail("p1", "blob:thumb-2");
+    assert.equal(useFrameSetStore.getState().photos.p1.isDirty, false);
+
+    store.clearFrame("portrait");
+    assert.equal(portrait.getClosedCount(), 1);
+    assert.ok(revokedUrls.includes("blob:frame-portrait"));
+    assert.equal(useFrameSetStore.getState().frames.portrait, null);
+    assert.equal(useFrameSetStore.getState().photos.p1.isDirty, true);
+
+    store.setPhotoThumbnail("p1", "blob:thumb-3");
+    store.setGlobalFitMode("blur-backdrop");
+    assert.equal(useFrameSetStore.getState().globalFitMode, "blur-backdrop");
+    assert.equal(useFrameSetStore.getState().photos.p1.isDirty, true);
+  });
+
+  it("revokes incoming thumbnail URL if photo was removed mid-render and updates export options/state", () => {
+    const store = useFrameSetStore.getState();
+    store.setPhotoThumbnail("missing-photo", "blob:orphan-thumb");
+    assert.deepEqual(revokedUrls, ["blob:orphan-thumb"]);
+
+    store.setExportOptions({ longestEdge: "original", quality: 0.85, filenamePrefix: "gala" });
+    store.setExportState({ status: "rendering", processed: 3, total: 10 });
+
+    const next = useFrameSetStore.getState();
+    assert.deepEqual(next.exportOptions, {
+      longestEdge: "original",
+      quality: 0.85,
+      filenamePrefix: "gala",
+    });
+    assert.equal(next.exportState.status, "rendering");
+    assert.equal(next.exportState.processed, 3);
+    assert.equal(next.exportState.total, 10);
+  });
 });

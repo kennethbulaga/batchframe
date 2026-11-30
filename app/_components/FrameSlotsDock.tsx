@@ -244,15 +244,15 @@ export function FrameSlotsDock() {
     >
       <div className="mx-auto max-w-7xl px-3 py-2.5 sm:px-5">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex min-w-0 items-center gap-2">
-            <span className="font-heading text-xs font-semibold tracking-[-0.01em] text-foreground uppercase">
+          <div className="flex min-w-0 flex-1 items-center gap-2 overflow-hidden">
+            <span className="shrink-0 whitespace-nowrap font-heading text-xs font-semibold tracking-[-0.01em] text-foreground uppercase">
               Frame Slots
             </span>
             <Badge
               variant={routingMode === "none" ? "secondary" : "outline"}
-              className="truncate text-[11px] font-medium"
+              className="min-w-0 max-w-full shrink text-[11px] font-medium"
             >
-              {ROUTING_LABELS[routingMode]}
+              <span className="truncate">{ROUTING_LABELS[routingMode]}</span>
             </Badge>
           </div>
 

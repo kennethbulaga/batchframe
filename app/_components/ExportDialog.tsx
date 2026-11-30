@@ -166,6 +166,10 @@ export default function ExportDialog({
             <input
               id="frameset-export-prefix"
               type="text"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              enterKeyHint="done"
               disabled={isExporting}
               value={exportOptions.filenamePrefix}
               onChange={(e) =>

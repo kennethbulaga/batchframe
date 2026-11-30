@@ -50,11 +50,69 @@ export function TopBar({ onExportClick, onHelpClick }: TopBarProps) {
   return (
     <header className="surface-chrome sticky top-0 z-30 border-b border-border/80 pt-[env(safe-area-inset-top)]">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:px-5">
-        {/* Left: Wordmark + Privacy Badge */}
+        {/* Left: Brand Mark + Wordmark + Privacy Badge */}
         <div className="flex items-center gap-2.5">
-          <span className="font-heading text-base font-semibold tracking-[-0.02em] text-foreground">
-            FrameSet
-          </span>
+          <div className="flex items-center gap-2">
+            <svg
+              viewBox="0 0 64 64"
+              fill="none"
+              aria-hidden="true"
+              className="size-6 shrink-0 rounded-[6px] shadow-xs"
+            >
+              <defs>
+                <linearGradient
+                  id="frameset-mark-bg"
+                  x1="32"
+                  y1="0"
+                  x2="32"
+                  y2="64"
+                  gradientUnits="userSpaceOnUse"
+                >
+                  <stop offset="0%" stopColor="#3B82F6" />
+                  <stop offset="100%" stopColor="#1D4ED8" />
+                </linearGradient>
+              </defs>
+              <rect width="64" height="64" rx="16" fill="url(#frameset-mark-bg)" />
+              <rect
+                x="0.75"
+                y="0.75"
+                width="62.5"
+                height="62.5"
+                rx="15.25"
+                stroke="#FFFFFF"
+                strokeOpacity="0.22"
+                strokeWidth="1.5"
+              />
+              <rect
+                x="20"
+                y="11"
+                width="32"
+                height="32"
+                rx="7"
+                fill="#FFFFFF"
+                fillOpacity="0.28"
+              />
+              <rect
+                x="12"
+                y="19"
+                width="36"
+                height="34"
+                rx="7"
+                fill="#1E40AF"
+                fillOpacity="0.35"
+                stroke="#FFFFFF"
+                strokeWidth="4"
+              />
+              <path
+                d="M12 43H48V46C48 49.866 44.866 53 41 53H19C15.134 53 12 49.866 12 46V43Z"
+                fill="#FFFFFF"
+              />
+              <circle cx="24" cy="30" r="3" fill="#FFFFFF" fillOpacity="0.85" />
+            </svg>
+            <span className="font-heading text-base font-semibold tracking-[-0.02em] text-foreground">
+              FrameSet
+            </span>
+          </div>
           <Badge
             variant="secondary"
             className="hidden gap-1 border border-border/70 text-[11px] font-medium text-muted-foreground sm:inline-flex"
