@@ -126,6 +126,7 @@ function FrameSlotCard({ meta }: { meta: SlotMeta }) {
       {asset ? (
         <>
           <div className="bg-checkerboard photo-frame-outline relative flex h-12 w-16 shrink-0 items-center justify-center overflow-hidden rounded-md">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={asset.objectUrl}
               alt={meta.label}

@@ -86,7 +86,7 @@ export default function NudgeModal() {
   const safeZoneCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const photoBitmapRef = useRef<ImageBitmap | null>(null);
   const [bitmapReadyVersion, setBitmapReadyVersion] = useState(0);
-  const [liveZoom, setLiveZoom] = useState(1);
+  const [dragZoom, setDragZoom] = useState<number | null>(null);
 
   const dragRef = useRef<DragRefState>({
     dragging: false,
@@ -187,20 +187,23 @@ export default function NudgeModal() {
     []
   );
 
+  const photoId = photo?.id;
+  const photoFile = photo?.file;
+
   // Sync draft adjustment when photo changes or store updates externally (reset/overrides).
   useEffect(() => {
     if (photo) {
       dragRef.current.draftAdjustment = { ...photo.adjustment };
-      setLiveZoom(photo.adjustment.zoom);
     }
   }, [photo]);
 
   // Decode ImageBitmap when activePhotoId changes and close deterministically on cleanup.
   useEffect(() => {
-    if (!photo) return;
+    if (!photoId || !photoFile) return;
     let cancelled = false;
+    const drag = dragRef.current;
 
-    void createImageBitmap(photo.file).then((bitmap) => {
+    void createImageBitmap(photoFile).then((bitmap) => {
       if (cancelled) {
         bitmap.close();
         return;
@@ -214,16 +217,16 @@ export default function NudgeModal() {
 
     return () => {
       cancelled = true;
-      if (dragRef.current.rafId !== null) {
-        cancelAnimationFrame(dragRef.current.rafId);
-        dragRef.current.rafId = null;
+      if (drag.rafId !== null) {
+        cancelAnimationFrame(drag.rafId);
+        drag.rafId = null;
       }
       if (photoBitmapRef.current) {
         photoBitmapRef.current.close();
         photoBitmapRef.current = null;
       }
     };
-  }, [photo?.id, photo?.file]);
+  }, [photoId, photoFile]);
 
   // Redraw stage whenever bitmap is ready or store-driven visual state changes.
   useEffect(() => {
@@ -383,6 +386,7 @@ export default function NudgeModal() {
 
   const fitOverrideValue = photo?.adjustment.fitModeOverride ?? "inherit";
   const slotOverrideValue = photo?.adjustment.frameSlotOverride ?? "auto";
+  const displayedZoom = dragZoom ?? photo?.adjustment.zoom ?? 1;
 
   return (
     <Dialog
@@ -536,24 +540,25 @@ export default function NudgeModal() {
                   Zoom
                 </span>
                 <span className="font-mono text-xs font-medium text-foreground tabular-nums">
-                  {liveZoom.toFixed(2)}×
+                  {displayedZoom.toFixed(2)}×
                 </span>
               </div>
               <Slider
                 min={MIN_ZOOM}
                 max={MAX_ZOOM}
                 step={0.01}
-                value={[liveZoom]}
+                value={[displayedZoom]}
                 onValueChange={(val) => {
                   const nextZoom = Array.isArray(val) ? val[0] : val;
                   if (typeof nextZoom !== "number" || !photo) return;
-                  setLiveZoom(nextZoom);
+                  setDragZoom(nextZoom);
                   scheduleRedraw({
                     ...dragRef.current.draftAdjustment,
                     zoom: nextZoom,
                   });
                 }}
                 onValueCommitted={(val) => {
+                  setDragZoom(null);
                   if (!activePhotoId) return;
                   const nextZoom = Array.isArray(val) ? val[0] : val;
                   if (typeof nextZoom !== "number") return;

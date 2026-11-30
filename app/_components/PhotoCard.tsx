@@ -70,6 +70,7 @@ export const PhotoCard = memo(function PhotoCard({
         className="photo-frame-outline relative flex h-full w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-stage transition-transform duration-150 ease-[var(--ease-out)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-[0.96]"
       >
         {photo.thumbnailUrl ? (
+          /* eslint-disable-next-line @next/next/no-img-element */
           <img
             src={photo.thumbnailUrl}
             alt={photo.name}

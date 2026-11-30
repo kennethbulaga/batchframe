@@ -72,3 +72,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Wrap custom CSS classes like `.touch-target` in `@layer components` so Tailwind v4 utilities (`absolute`, `fixed`, `sticky`) are never silently overridden.
 - Pass a single render function (e.g., `{() => `${n}%`}`) or no children to Base UI `ProgressValue`.
 - Mirror controlled Base UI `Slider` values in local state during `onValueChange` when deferring Zustand commits to `onValueCommitted`.
+- Never call `setState` synchronously in `useEffect` (`react-hooks/set-state-in-effect`); derive `draft ?? storeValue` during drag instead.
