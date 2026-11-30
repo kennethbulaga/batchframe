@@ -388,8 +388,8 @@ describe("compositor & target dimensions", () => {
 describe("batch exporter filename helpers", () => {
   it("sanitizes unsafe filename characters and zero-pads indices", () => {
     assert.equal(sanitizeFilenamePrefix("event/2026:day*1"), "event2026day1");
-    assert.equal(sanitizeFilenamePrefix("   ///   "), "frameset");
-    assert.equal(formatExportFilename("frameset", 1, 50), "frameset-001.jpg");
+    assert.equal(sanitizeFilenamePrefix("   ///   "), "batchframe");
+    assert.equal(formatExportFilename("batchframe", 1, 50), "batchframe-001.jpg");
     assert.equal(formatExportFilename("gala", 12, 1200), "gala-0012.jpg");
   });
 });

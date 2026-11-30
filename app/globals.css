@@ -173,9 +173,17 @@
 }
 
 .surface-chrome {
-  background-color: color-mix(in oklch, var(--background) 80%, transparent);
+  background-color: color-mix(in oklch, var(--background) 92%, transparent);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
+}
+
+@media (pointer: coarse) {
+  .surface-chrome {
+    background-color: var(--background);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
 }
 
 @media (prefers-reduced-transparency: reduce) {
