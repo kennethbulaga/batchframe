@@ -14,7 +14,7 @@ export function Footer() {
           </a>
         </p>
         <a
-          href="https://github.com/kennethbulaga/frameset"
+          href="https://github.com/kennethbulaga/batchframe"
           target="_blank"
           rel="noopener noreferrer"
           className="touch-target font-medium text-foreground underline-offset-4 hover:underline"

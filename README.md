@@ -29,8 +29,8 @@ BatchFrame handles that workflow in the browser:
 You need Node.js `20+` and `npm`.
 
 ```bash
-git clone https://github.com/kennethbulaga/frameset.git
-cd frameset
+git clone https://github.com/kennethbulaga/batchframe.git
+cd batchframe
 npm install
 npm run dev
 ```
@@ -94,6 +94,6 @@ For product scope and visual design tokens, see [PRODUCT.md](PRODUCT.md) and [DE
 
 ## Contributing
 
-Contributions are welcome. Fork the repository, create a branch for your change, and run `npm run suite` (`typecheck`, `lint`, `test`, and `build`) before opening a pull request on [GitHub](https://github.com/kennethbulaga/frameset).
+Contributions are welcome. Fork the repository, create a branch for your change, and run `npm run suite` (`typecheck`, `lint`, `test`, and `build`) before opening a pull request on [GitHub](https://github.com/kennethbulaga/batchframe).
 
 Built by [Kenneth Bulaga](https://kennethbulaga.dev/)
