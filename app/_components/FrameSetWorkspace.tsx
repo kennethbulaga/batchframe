@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
+import { Footer } from "@/app/_components/Footer";
 import { FrameSlotsDock } from "@/app/_components/FrameSlotsDock";
 import { PhotoGrid } from "@/app/_components/PhotoGrid";
 import { TopBar } from "@/app/_components/TopBar";
@@ -51,6 +52,7 @@ export function FrameSetWorkspace() {
         />
         <FrameSlotsDock />
         <PhotoGrid />
+        <Footer />
         {activePhotoId !== null && <NudgeModal />}
         {exportDialogOpen && (
           <ExportDialog
