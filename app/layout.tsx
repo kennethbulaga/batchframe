@@ -19,7 +19,7 @@ const SITE_URL =
 
 const SITE_TITLE = "BatchFrame: Bulk Event Photo Framer";
 const SITE_DESCRIPTION =
-  "Auto-sort 16:9, 4:5, and 1:1 event photos into PNG frames locally in your browser and export as a ZIP. Zero uploads.";
+  "Frame 16:9, 4:5, and 1:1 event photos locally in your browser and export a ZIP without uploading files.";
 
 const jsonLd = {
   "@context": "https://schema.org",

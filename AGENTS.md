@@ -73,3 +73,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 - Pass a single render function (e.g., `{() => `${n}%`}`) or no children to Base UI `ProgressValue`.
 - Mirror controlled Base UI `Slider` values in local state during `onValueChange` when deferring Zustand commits to `onValueCommitted`.
 - Never call `setState` synchronously in `useEffect` (`react-hooks/set-state-in-effect`); derive `draft ?? storeValue` during drag instead.
+- In `next/og` `ImageResponse`, use single-line strings, standard `<img>` with `eslint-disable`, and tracked assets (never gitignored folders).

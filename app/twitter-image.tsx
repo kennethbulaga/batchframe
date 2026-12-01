@@ -1,7 +1,7 @@
 import { renderOgCard } from "./_lib/ogCard";
 
 export const alt =
-  "BatchFrame — Batch-Frame Event Photos in Seconds with auto-sorted 16:9, 4:5, and 1:1 PNG frames";
+  "BatchFrame preview showing 16:9, 4:5, and 1:1 event photos with Dev Summit 2026 PNG frame overlays";
 
 export const size = {
   width: 1200,
