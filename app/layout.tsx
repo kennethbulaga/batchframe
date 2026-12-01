@@ -15,11 +15,26 @@ const geistMono = Geist_Mono({
 });
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://frameset.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://batch-frame.vercel.app";
 
 const SITE_TITLE = "BatchFrame: Bulk Event Photo Framer";
 const SITE_DESCRIPTION =
-  "Add transparent PNG frames to mixed-orientation event photos in your browser. Auto-matches landscape, portrait, and square frames with no uploads.";
+  "Auto-sort 16:9, 4:5, and 1:1 event photos into PNG frames locally in your browser and export as a ZIP. Zero uploads.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "BatchFrame",
+  url: SITE_URL,
+  description: SITE_DESCRIPTION,
+  applicationCategory: "DesignApplication",
+  operatingSystem: "Web",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+  },
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -68,6 +83,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-dvh flex flex-col">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
